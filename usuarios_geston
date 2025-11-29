@@ -1,0 +1,633 @@
+--
+-- PostgreSQL database dump
+--
+
+-- Dumped from database version 16.2
+-- Dumped by pg_dump version 16.0
+
+-- Started on 2025-11-22 23:28:07
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- TOC entry 847 (class 1247 OID 24616)
+-- Name: role_type; Type: TYPE; Schema: public; Owner: postgres
+--
+
+CREATE TYPE public.role_type AS ENUM (
+    'Ventas',
+    'TI',
+    'Finanzas'
+);
+
+
+ALTER TYPE public.role_type OWNER TO postgres;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 220 (class 1259 OID 41113)
+-- Name: historial; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.historial (
+    id integer NOT NULL,
+    titulo text,
+    fecha timestamp without time zone DEFAULT now(),
+    user_id integer
+);
+
+
+ALTER TABLE public.historial OWNER TO postgres;
+
+--
+-- TOC entry 219 (class 1259 OID 41112)
+-- Name: historial_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.historial_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.historial_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4882 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: historial_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.historial_id_seq OWNED BY public.historial.id;
+
+
+--
+-- TOC entry 218 (class 1259 OID 41019)
+-- Name: logs; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.logs (
+    id integer NOT NULL,
+    user_id integer,
+    accion character varying(100) NOT NULL,
+    descripcion text,
+    ip_usuario character varying(50),
+    fecha timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.logs OWNER TO postgres;
+
+--
+-- TOC entry 217 (class 1259 OID 41018)
+-- Name: logs_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.logs_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.logs_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4883 (class 0 OID 0)
+-- Dependencies: 217
+-- Name: logs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.logs_id_seq OWNED BY public.logs.id;
+
+
+--
+-- TOC entry 222 (class 1259 OID 41123)
+-- Name: mensajes; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.mensajes (
+    id integer NOT NULL,
+    id_historial integer NOT NULL,
+    remitente character varying(10) NOT NULL,
+    texto text NOT NULL,
+    fecha timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.mensajes OWNER TO postgres;
+
+--
+-- TOC entry 221 (class 1259 OID 41122)
+-- Name: mensajes_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.mensajes_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.mensajes_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4884 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: mensajes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.mensajes_id_seq OWNED BY public.mensajes.id;
+
+
+--
+-- TOC entry 216 (class 1259 OID 24635)
+-- Name: usuarios; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.usuarios (
+    id integer NOT NULL,
+    username character varying(50) NOT NULL,
+    password text NOT NULL,
+    area character varying(50) NOT NULL,
+    nivel integer NOT NULL
+);
+
+
+ALTER TABLE public.usuarios OWNER TO postgres;
+
+--
+-- TOC entry 215 (class 1259 OID 24634)
+-- Name: usuarios_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.usuarios_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.usuarios_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4885 (class 0 OID 0)
+-- Dependencies: 215
+-- Name: usuarios_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.usuarios_id_seq OWNED BY public.usuarios.id;
+
+
+--
+-- TOC entry 4709 (class 2604 OID 41116)
+-- Name: historial id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.historial ALTER COLUMN id SET DEFAULT nextval('public.historial_id_seq'::regclass);
+
+
+--
+-- TOC entry 4707 (class 2604 OID 41022)
+-- Name: logs id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.logs ALTER COLUMN id SET DEFAULT nextval('public.logs_id_seq'::regclass);
+
+
+--
+-- TOC entry 4711 (class 2604 OID 41126)
+-- Name: mensajes id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mensajes ALTER COLUMN id SET DEFAULT nextval('public.mensajes_id_seq'::regclass);
+
+
+--
+-- TOC entry 4706 (class 2604 OID 24638)
+-- Name: usuarios id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.usuarios ALTER COLUMN id SET DEFAULT nextval('public.usuarios_id_seq'::regclass);
+
+
+--
+-- TOC entry 4874 (class 0 OID 41113)
+-- Dependencies: 220
+-- Data for Name: historial; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.historial (id, titulo, fecha, user_id) FROM stdin;
+15	¡Hola! ¿En qué puedo ayudarte ...	2025-11-03 22:53:07.624538	\N
+16	¡Hola! ¿En qué puedo ayudarte ...	2025-11-03 22:56:41.466342	\N
+17	Nueva conversación	2025-11-03 22:56:50.394824	\N
+18	El 24 de diciembre se celebra ...	2025-11-03 22:58:01.572946	\N
+19	Nueva conversación	2025-11-03 23:04:10.102899	\N
+20	¡Hola! Estoy aquí para ayudart...	2025-11-03 23:06:11.47079	\N
+21	Nueva conversación	2025-11-03 23:06:19.160926	\N
+22	Nueva conversación	2025-11-03 23:07:23.69257	\N
+23	¡Hola! ¿En qué puedo ayudarte ...	2025-11-03 23:22:33.137482	2
+24	¡Hola! Estoy aquí para ayudart...	2025-11-03 23:32:39.904205	2
+25	El 2 de noviembre se celebra e...	2025-11-03 23:33:12.1801	5
+26	Nueva conversación	2025-11-03 23:34:01.454664	5
+27	Nueva conversación	2025-11-03 23:35:30.917102	2
+28	Nueva conversación	2025-11-03 23:39:41.323289	2
+29	Nueva conversación	2025-11-03 23:42:00.790933	2
+30	Nueva conversación	2025-11-03 23:43:32.995361	2
+31	Nueva conversación	2025-11-03 23:46:09.449535	2
+32	Nueva conversación	2025-11-03 23:46:23.661385	2
+33	Nueva conversación	2025-11-03 23:47:32.654928	2
+34	Nueva conversación	2025-11-03 23:47:59.309108	5
+35	Nueva conversación	2025-11-03 23:48:06.273874	5
+36	Nueva conversación	2025-11-04 00:02:51.894953	2
+37	Nueva conversación	2025-11-04 00:10:33.684213	2
+38	Nueva conversación	2025-11-04 00:19:39.878679	5
+39	Nueva conversación	2025-11-04 00:22:06.988268	2
+40	Nueva conversación	2025-11-04 00:22:39.492627	2
+41	Nueva conversación	2025-11-04 00:23:36.545691	2
+42	Nueva conversación	2025-11-04 00:28:23.415815	2
+43	No se pudo obtener respuesta. ...	2025-11-04 00:29:00.157634	5
+44	¡Hola! Estoy aquí para ayudart...	2025-11-04 00:30:43.829647	5
+45	Hoy es martes. ¿En qué puedo a...	2025-11-04 20:24:29.879044	2
+46	¡Hola! ¿En qué puedo ayudarte ...	2025-11-05 22:08:13.724042	8
+47	El 24 de diciembre se celebra ...	2025-11-05 22:29:34.517394	8
+48	Nueva conversación	2025-11-05 22:45:55.819383	2
+49	Nueva conversación	2025-11-05 22:58:24.582897	8
+50	Nueva conversación	2025-11-05 23:12:23.78577	8
+51	Nueva conversación	2025-11-05 23:15:27.903763	8
+52	Nueva conversación	2025-11-06 23:37:54.380091	2
+53	No se pudo obtener respuesta. ...	2025-11-17 21:16:48.837168	5
+54	Lo siento, pero no tengo acces...	2025-11-17 21:17:55.695671	5
+55	No encontré esa información en...	2025-11-17 21:26:27.322167	5
+56	Nueva conversación	2025-11-17 21:50:50.61525	5
+57	Nueva conversación	2025-11-17 22:18:12.415536	5
+58	Nueva conversación	2025-11-19 00:59:51.286554	9
+59	Nueva conversación	2025-11-19 01:04:27.828528	10
+60	Nueva conversación	2025-11-19 01:20:03.571305	10
+\.
+
+
+--
+-- TOC entry 4872 (class 0 OID 41019)
+-- Dependencies: 218
+-- Data for Name: logs; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.logs (id, user_id, accion, descripcion, ip_usuario, fecha) FROM stdin;
+\.
+
+
+--
+-- TOC entry 4876 (class 0 OID 41123)
+-- Dependencies: 222
+-- Data for Name: mensajes; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.mensajes (id, id_historial, remitente, texto, fecha) FROM stdin;
+1	15	user	hola	2025-11-03 22:53:07.624538
+2	15	bot	¡Hola! ¿En qué puedo ayudarte hoy?	2025-11-03 22:53:07.624538
+3	15	user	como estas	2025-11-03 22:53:15.907489
+4	15	bot	¡Hola! Estoy aquí para ayudarte. ¿En qué puedo asistirte hoy?	2025-11-03 22:53:15.907489
+5	15	user	que se celebra ell 24 de diciembre	2025-11-03 22:53:27.31703
+6	15	bot	El 24 de diciembre se celebra la Nochebuena. Es una festividad que marca la víspera del día de Navidad, donde muchas personas se reúnen con sus seres queridos para compartir una cena especial y celebrar en familia. En algunos lugares también se realizan celebraciones religiosas para conmemorar el nacimiento de Jesucristo.	2025-11-03 22:53:27.31703
+7	16	user	hola	2025-11-03 22:56:44.156929
+8	16	bot	¡Hola! ¿En qué puedo ayudarte hoy?	2025-11-03 22:56:44.156929
+9	16	user	como estas	2025-11-03 22:56:48.332368
+10	16	bot	¡Hola! Estoy aquí para ayudarte. ¿En qué puedo asistirte hoy?	2025-11-03 22:56:48.332368
+11	18	user	que se celbra el 24 de diciembre	2025-11-03 22:58:12.05996
+12	18	bot	El 24 de diciembre se celebra la Nochebuena, que es la víspera de Navidad. Es una fecha en la que muchas personas se reúnen con sus seres queridos para cenar juntos y compartir momentos especiales. También es común intercambiar regalos en algunas culturas.	2025-11-03 22:58:12.05996
+13	20	user	como estas	2025-11-03 23:06:14.825729
+14	20	bot	¡Hola! Estoy aquí para ayudarte. ¿En qué puedo asistirte hoy?	2025-11-03 23:06:14.825729
+15	23	user	Hola	2025-11-03 23:22:33.137482
+16	23	bot	¡Hola! ¿En qué puedo ayudarte hoy?	2025-11-03 23:22:33.137482
+17	23	user	que dia es hoy ?	2025-11-03 23:22:53.556895
+18	23	bot	Hoy es martes. ¿En qué puedo ayudarte hoy?	2025-11-03 23:22:53.556895
+19	23	user	que se festaja hoy ?	2025-11-03 23:23:04.398083
+20	23	bot	Hoy no hay ninguna festividad nacional o internacional importante que se celebre a nivel general. ¿Hay algo en particular que te gustaría celebrar o saber más acerca de? ¡Estaré encantado de ayudarte!	2025-11-03 23:23:04.398083
+21	23	user	que se festeja el 2 de noviembre	2025-11-03 23:32:24.756395
+22	23	bot	El 2 de noviembre se celebra el Día de los Muertos, una festividad muy importante en México y en otros países de tradición hispana. Durante esta celebración, las personas honran a sus seres queridos fallecidos y les ofrecen ofrendas, visitan sus tumbas y participan en actividades culturales como altares con fotos, flores y comida.	2025-11-03 23:32:24.756395
+23	23	user	cuanto es 2+2	2025-11-03 23:32:36.791235
+24	23	bot	2 + 2 es igual a 4. ¿Hay algo más en lo que pueda ayudarte?	2025-11-03 23:32:36.791235
+25	24	user	Como estas	2025-11-03 23:32:45.470627
+26	24	bot	¡Hola! Estoy aquí para ayudarte. ¿En qué puedo asistirte hoy?	2025-11-03 23:32:45.470627
+27	24	user	HOLA	2025-11-03 23:33:10.358695
+28	24	bot	¡Hola! ¿En qué puedo ayudarte hoy?	2025-11-03 23:33:10.358695
+29	25	user	quee se festeja el 2 de noviembre	2025-11-03 23:33:25.231362
+30	25	bot	El 2 de noviembre se celebra el Día de los Fieles Difuntos, también conocido como Día de los Muertos en algunos países. Es una tradición religiosa en la que se honra y recuerda a los seres queridos que han fallecido. Muchas personas visitan los cementerios, llevan ofrendas y rezan por sus familiares y amigos fallecidos.	2025-11-03 23:33:25.231362
+31	43	user	como estas	2025-11-04 00:29:07.680895
+32	43	bot	No se pudo obtener respuesta. Error de conexión con el servicio de IA.	2025-11-04 00:29:07.680895
+33	43	user	Hola	2025-11-04 00:30:18.59716
+34	43	bot	¡Hola! ¿En qué puedo ayudarte hoy?	2025-11-04 00:30:18.59716
+35	43	user	sabes que se festeja hoy?	2025-11-04 00:30:30.922814
+36	43	bot	Hoy se festeja el Día Mundial de la Propiedad Intelectual. Este día tiene como objetivo aumentar la conciencia sobre la importancia de la propiedad intelectual y promover la innovación y la creatividad. ¿Hay algo más en lo que pueda ayudarte?	2025-11-04 00:30:30.922814
+37	44	user	Hola como te encientras	2025-11-04 00:30:49.471052
+38	44	bot	¡Hola! Estoy aquí para ayudarte en lo que necesites. ¿En qué puedo ayudarte hoy?	2025-11-04 00:30:49.471052
+39	45	user	que dia es hoy	2025-11-04 20:24:37.539972
+40	45	bot	Hoy es martes. ¿En qué puedo ayudarte?	2025-11-04 20:24:37.539972
+41	45	user	que hora es ?	2025-11-04 20:25:11.346098
+42	45	bot	¡Hola! Soy un asistente virtual, por lo que no tengo la capacidad de saber la hora actual. ¿En qué más puedo ayudarte?	2025-11-04 20:25:11.346098
+43	46	user	Hola	2025-11-05 22:08:13.724042
+44	46	bot	¡Hola! ¿En qué puedo ayudarte hoy?	2025-11-05 22:08:13.724042
+45	46	user	como puedo hacer un pastel de coco	2025-11-05 22:08:53.386025
+46	46	bot	¡Claro! Aquí tienes una receta sencilla para hacer un pastel de coco:\n\nIngredientes:\n- 1 taza de harina de trigo\n- 1 taza de coco rallado\n- 1 taza de azúcar\n- 1/2 taza de mantequilla derretida\n- 4 huevos\n- 1 taza de leche de coco\n- 1 cucharadita de esencia de vainilla\n- 1 cucharadita de polvo de hornear\n\nInstrucciones:\n1. Precalienta el horno a 180°C (350°F) y engrasa un molde para pastel.\n2. En un tazón grande, mezcla la harina, el coco rallado, el azúcar y el polvo de hornear.\n3. En otro tazón, bate los huevos y agrega la mantequilla derretida, la leche de coco y la esencia de vainilla. Combina bien.\n4. Incorpora la mezcla líquida a los ingredientes secos y revuelve hasta que quede una mezcla homogénea.\n5. Vierte la mezcla en el molde y asegúrate de que esté bien distribuida.\n6. Hornea el pastel durante aproximadamente 40-45 minutos o hasta que al insertar un palillo este salga limpio.\n7. Deja enfriar el pastel antes de desmoldarlo y servirlo. ¡Disfruta tu pastel de coco!\n\nEspero que disfrutes esta receta. ¡Buen provecho!	2025-11-05 22:08:53.386025
+47	46	user	me lo puedes dar por pasos	2025-11-05 22:09:23.100739
+48	46	bot	¡Claro! ¿En qué puedo ayudarte paso a paso?	2025-11-05 22:09:23.100739
+49	46	user	1	2025-11-05 22:09:28.069074
+50	46	bot	¡Hola! ¿En qué puedo ayudarte hoy?	2025-11-05 22:09:28.069074
+51	46	user	en el paso 1	2025-11-05 22:09:50.282876
+52	46	bot	¡Hola! ¿En qué puedo ayudarte hoy?	2025-11-05 22:09:50.282876
+53	46	user	Hola como estas	2025-11-05 22:14:44.548351
+54	46	bot	¡Hola! Estoy aquí para ayudarte. ¿En qué puedo ayudarte hoy?	2025-11-05 22:14:44.548351
+55	46	user	me puedes ayudar a hacer un pastel	2025-11-05 22:14:54.83886
+56	46	bot	¡Por supuesto! Estoy aquí para ayudarte a hacer un pastel. ¿Qué tipo de pastel te gustaría hacer?	2025-11-05 22:14:54.83886
+57	46	user	de coco	2025-11-05 22:14:59.385436
+121	56	user	que hay en ventas	2025-11-17 22:11:47.863476
+122	56	bot	En el archivo de ventas se encuentran datos sobre los clientes principales (Innotech Solutions y MacroLogistics MX), leads activos, indicadores de desempeño de ventas y detalles sobre las transacciones realizadas con dichos clientes.	2025-11-17 22:11:47.863476
+125	56	user	hola	2025-11-17 22:15:12.546112
+126	56	bot	¡Hola! ¿En qué puedo ayudarte hoy?	2025-11-17 22:15:12.546112
+58	46	bot	¡Perfecto! Aquí tienes una receta paso a paso para hacer un delicioso pastel de coco:\n\n**Ingredientes:**\n- 1 taza de harina de trigo\n- 1 taza de coco rallado\n- 1 taza de azúcar\n- 1/2 taza de mantequilla derretida\n- 4 huevos\n- 1 taza de leche de coco\n- 1 cucharadita de esencia de vainilla\n- 1 cucharadita de polvo de hornear\n\n**Instrucciones:**\n\n**Paso 1:** Precalienta el horno a 180°C (350°F) y engrasa un molde para pastel.\n\n**Paso 2:** En un tazón grande, mezcla la harina, el coco rallado, el azúcar y el polvo de hornear.\n\n**Paso 3:** En otro tazón, bate los huevos y agrega la mantequilla derretida, la leche de coco y la esencia de vainilla. Combina bien.\n\n**Paso 4:** Incorpora la mezcla líquida a los ingredientes secos y revuelve hasta que quede una mezcla homogénea.\n\n**Paso 5:** Vierte la mezcla en el molde y asegúrate de que esté bien distribuida.\n\n**Paso 6:** Hornea el pastel durante aproximadamente 40-45 minutos o hasta que al insertar un palillo este salga limpio.\n\n**Paso 7:** Deja enfriar el pastel antes de desmoldarlo y servirlo. ¡Disfruta tu pastel de coco!\n\n¡Espero que esta receta paso a paso te sea útil y que disfrutes de tu pastel de coco! Si tienes alguna otra pregunta o necesitas ayuda adicional, ¡estaré aquí para ayudarte!	2025-11-05 22:14:59.385436
+59	46	user	explicame el paso 1	2025-11-05 22:15:12.121682
+60	46	bot	¡Claro! En el paso 1, debes precalentar el horno a una temperatura de 180°C (350°F) y engrasar un molde para pastel. \n\n1. Precaentar el horno: Enciende tu horno y selecciona la temperatura requerida, en este caso, 180°C (350°F). Espera unos minutos para que el horno alcance esa temperatura antes de colocar el pastel en el interior.\n\n2. Engrasar el molde: Toma un poco de mantequilla o aceite y úntalo en todo el interior del molde para pastel. Asegúrate de cubrir todas las superficies para que el pastel no se pegue al desmoldarlo después de hornearlo.\n\nUna vez precalentado el horno y engrasado el molde, estarás listo para continuar con la preparación de tu pastel de coco. ¡Espero que esto aclare cómo llevar a cabo el paso 1! ¿Hay algo más en lo que pueda ayudarte?	2025-11-05 22:15:12.121682
+61	46	user	donde puedo comprara los materiales	2025-11-05 22:15:29.365319
+62	46	bot	Puedes encontrar los ingredientes y materiales necesarios para hacer un pastel de coco en cualquier supermercado o tienda de abarrotes. Aquí te detallo dónde puedes encontrar cada uno de los ingredientes:\n\n- **Harina de trigo:** Por lo general, la harina de trigo se encuentra en la sección de productos de panadería y harinas.\n- **Coco rallado:** Este producto suele estar en la sección de productos desecados o en la sección de repostería.\n- **Azúcar:** En la sección de endulzantes y repostería.\n- **Mantequilla:** En la sección de lácteos.\n- **Huevos:** Por lo general, en la sección de lácteos o en el pasillo de refrigerados.\n- **Leche de coco:** Puede estar en la sección de alimentos internacionales o lácteos.\n- **Esencia de vainilla:** En la sección de repostería o especias.\n- **Polvo de hornear:** En la sección de repostería o especias.\n\nSi prefieres, también puedes optar por comprar los ingredientes en línea a través de plataformas de compra en línea o en tiendas especializadas en productos para repostería. ¡Espero que esta información te sea útil para adquirir todo lo necesario para hacer tu pastel de coco! ¿Hay algo más en lo que pueda ayudarte?	2025-11-05 22:15:29.365319
+63	46	user	que dia	2025-11-05 22:15:38.040043
+64	46	bot	¡Puedes comprar los ingredientes en cualquier día que te quede conveniente! Por lo general, los supermercados y tiendas de abarrotes están abiertos todos los días de la semana, por lo que puedes ir cuando tengas tiempo en tu agenda. Si prefieres hacer compras en línea, muchas plataformas de e-commerce están disponibles las 24 horas, los 7 días de la semana. ¡Así que puedes elegir el día que mejor te convenga para comprar los materiales y hacer tu pastel de coco! ¿Hay algo más en lo que pueda ayudarte?	2025-11-05 22:15:38.040043
+65	46	user	que dia se festeja la navidad	2025-11-05 22:15:56.721548
+66	46	bot	La Navidad se celebra el 25 de diciembre de cada año. Es una festividad que conmemora el nacimiento de Jesucristo y se celebra en muchos países alrededor del mundo. ¡Es una época muy especial llena de alegría, tradiciones y festividades! ¿Hay algo más en lo que pueda ayudarte con respecto a la Navidad o alguna otra pregunta que tengas?	2025-11-05 22:15:56.721548
+67	46	user	que es muy comun en esa fecha ?	2025-11-05 22:16:12.327957
+68	46	bot	En la época de Navidad, es común que las personas participen en diversas actividades y tradiciones. Algunas de las cosas más comunes que se hacen en esta fecha son:\n\n1. **Decorar el árbol de Navidad:** Es habitual decorar un árbol con luces, adornos y una estrella en la punta como símbolo de la Navidad.\n\n2. **Intercambio de regalos:** Muchas personas intercambian regalos como muestra de aprecio y amor hacia sus seres queridos.\n\n3. **Preparar y compartir comidas especiales:** Se preparan comidas tradicionales de Navidad, como pavo, jamón, ensaladas, postres y otros platos especiales que varían según la cultura y el país.\n\n4. **Reuniones familiares:** Las familias suelen reunirse para celebrar juntas la Navidad, compartir alimentos, intercambiar regalos y disfrutar de la compañía de sus seres queridos.\n\n5. **Asistir a servicios religiosos:** Para quienes celebran la Navidad por razones religiosas, es común asistir a servicios religiosos en iglesias para conmemorar el nacimiento de Jesucristo.\n\nEstas son solo algunas de las tradiciones y actividades comunes que se realizan durante la época de Navidad. Cada familia y cultura puede tener sus propias costumbres especiales. ¿Hay alguna otra pregunta que tengas sobre la Navidad o sobre alguna otra celebración? ¡Estoy aquí para ayudarte!	2025-11-05 22:16:12.327957
+69	46	user	explicame el paso 2	2025-11-05 22:16:23.607869
+70	46	bot	¡Por supuesto! En el paso 2, se trata de mezclar los ingredientes secos en un tazón grande. Aquí tienes una explicación detallada:\n\n1. **Preparación de los ingredientes secos:** En un tazón grande, agrega la harina de trigo, el coco rallado, el azúcar y el polvo de hornear.\n\n2. **Mezcla los ingredientes secos:** Con la ayuda de una espátula o un batidor, mezcla bien los ingredientes secos hasta que estén combinados de manera uniforme. Asegúrate de que no queden grumos y de que todos los ingredientes estén distribuidos de manera homogénea.\n\n3. **Importancia de este paso:** Mezclar los ingredientes secos por separado ayuda a asegurar que todos los ingredientes estén bien integrados antes de agregar los ingredientes líquidos, lo que ayudará a lograr una mezcla más uniforme y que el pastel tenga una textura esponjosa y deliciosa.\n\nUna vez que hayas mezclado los ingredientes secos, estarás listo para pasar al siguiente paso de la receta. ¡Espero que esta explicación te haya sido útil! ¿Hay algo más en lo que pueda asistirte?	2025-11-05 22:16:23.607869
+71	46	user	el punto 2 de la navidad	2025-11-05 22:16:46.441306
+123	56	user	y en finazas?	2025-11-17 22:11:57.168705
+124	56	bot	No encontré esa información en los documentos.	2025-11-17 22:11:57.168705
+127	56	user	que tienes en ventas?	2025-11-17 22:15:22.997349
+72	46	bot	¡Claro! Disculpa por la confusión anterior. En el contexto de la Navidad, el punto 2 estaría relacionado con el intercambio de regalos entre familiares y amigos. Aquí tienes una explicación detallada:\n\n2. **Intercambio de regalos:** Una de las tradiciones más comunes en la Navidad es el intercambio de regalos. Las personas suelen comprar regalos para sus seres queridos y amigos, envolverlos con papel de regalo colorido y ponerlos debajo del árbol de Navidad. En la víspera de Navidad o en el día de Navidad, se intercambian los regalos. Esta costumbre representa un gesto de afecto, generosidad y gratitud hacia las personas que nos importan.\n\nEl intercambio de regalos en Navidad es una forma de expresar amor, alegría y buenas intenciones hacia los demás durante esta época festiva. ¡Espero que esta explicación te haya aclarado el punto 2 en el contexto de la Navidad! ¿Hay algo más en lo que pueda ayudarte?	2025-11-05 22:16:46.441306
+73	47	user	que se festeja el 24 de diciembre	2025-11-05 22:29:45.339268
+74	47	bot	El 24 de diciembre se celebra la Nochebuena, una festividad popular en la víspera del día de Navidad. Esta fecha suele estar marcada por reuniones familiares, cenas especiales, intercambio de regalos y otras tradiciones propias de cada cultura. Muchas personas también asisten a misas o servicios religiosos en esta fecha.	2025-11-05 22:29:45.339268
+75	44	user	que dice el documento de ventas.pdf?	2025-11-15 23:53:59.660747
+76	44	bot	Lo siento, pero no tengo acceso a documentos específicos como "ventas.pdf". Si necesitas información sobre un tema en particular relacionado con ventas, puedo ayudarte con eso. ¿Qué información estás buscando?	2025-11-15 23:53:59.660747
+77	44	user	que dice el documento de ventas.pdf?	2025-11-15 23:57:13.441461
+78	44	bot	No tengo la capacidad de acceder o leer documentos específicos como "ventas.pdf". Si necesitas información específica o un resumen sobre ventas, estaré encantado de ayudarte con cualquier pregunta que tengas. ¿Hay algo en particular que te gustaría saber?	2025-11-15 23:57:13.441461
+79	44	user	dame informacion de el archivo ventas.pdf	2025-11-16 00:10:45.271116
+80	44	bot	Lo siento, pero no tengo acceso a archivos específicos como "ventas.pdf" para proporcionar información detallada. Si hay alguna información específica que necesitas de ese archivo, por favor descríbela y haré mi mejor esfuerzo para ayudarte con base en esa descripción. ¡Estoy aquí para ayudarte en lo que necesites!	2025-11-16 00:10:45.271116
+81	44	user	que dice el docuemento de ventas?	2025-11-16 00:12:31.072541
+82	44	bot	Lo siento, pero no tengo acceso a documentos específicos como "ventas.pdf" para revisar su contenido. Si tienes alguna pregunta sobre ventas en general o necesitas información relacionada con ese tema, estaré encantado de ayudarte en base a la información que puedas proporcionar. ¡Estoy aquí para ayudarte en lo que necesites!	2025-11-16 00:12:31.072541
+83	44	user	dame infromacion del documento de finanzas	2025-11-16 00:26:37.265272
+84	44	bot	Lamento informarte que no tengo acceso directo a documentos específicos o archivos como "documento de finanzas". Sin embargo, si tienes preguntas generales sobre finanzas o algún tema específico en mente sobre el cual necesitas información, estaré encantado de intentar responderlas en base a mi conocimiento general sobre finanzas. ¿En qué puedo ayudarte relacionado con finanzas hoy?	2025-11-16 00:26:37.265272
+85	44	user	dame infromacion del archivo ventas.pdf	2025-11-16 00:26:56.445614
+86	44	bot	Lo siento, pero no tengo acceso o la capacidad de revisar el contenido de archivos específicos como "ventas.pdf". Si puedes proporcionar detalles o información específica sobre el contenido del archivo de ventas.pdf del que estás hablando, estaré encantado de intentar ayudarte en base a esa descripción. ¿Hay algo en particular que te gustaría saber sobre el contenido del archivo de ventas.pdf?	2025-11-16 00:26:56.445614
+87	53	user	dame infromacion del archivo ventas.pdf	2025-11-17 21:16:50.752757
+88	53	bot	No se pudo obtener respuesta. Error de conexión con el servicio de IA.	2025-11-17 21:16:50.752757
+89	53	user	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	2025-11-17 21:17:44.054524
+90	53	bot	Lo siento, pero no puedo acceder ni gestionar información a través de códigos o claves. ¿Hay algo más con lo que pueda ayudarte?	2025-11-17 21:17:44.054524
+91	54	user	dame infromacion del archivo ventas.pdf	2025-11-17 21:17:57.660041
+92	54	bot	Lo siento, pero no tengo acceso directo a archivos externos como "ventas.pdf". Si necesitas información específica relacionada con ventas, ¿hay algo en particular de lo que te gustaría hablar o preguntar? ¡Estoy aquí para ayudarte!	2025-11-17 21:17:57.660041
+93	55	user	dame infromacion del archivo ventas.pdf	2025-11-17 21:26:30.056689
+94	55	bot	No encontré esa información en los documentos.	2025-11-17 21:26:30.056689
+95	55	user	dame informacion de el archivo ventas.pdf	2025-11-17 21:49:22.53555
+96	55	bot	No encontré esa información en los documentos.	2025-11-17 21:49:22.53555
+97	55	user	por que	2025-11-17 21:50:43.384598
+98	55	bot	No encontré esa información en los documentos.	2025-11-17 21:50:43.384598
+99	55	user	hola	2025-11-17 21:50:47.630203
+100	55	bot	No encontré esa información en los documentos.	2025-11-17 21:50:47.630203
+101	56	user	hola	2025-11-17 21:50:54.452842
+102	56	bot	No encontré esa información en los documentos.	2025-11-17 21:50:54.452842
+103	56	user	hola	2025-11-17 21:59:34.328647
+104	56	bot	No encontré esa información en los documentos.	2025-11-17 21:59:34.328647
+105	56	user	hola	2025-11-17 22:01:28.849325
+106	56	bot	No encontré esa información en los documentos.	2025-11-17 22:01:28.849325
+107	56	user	hol	2025-11-17 22:03:47.452056
+108	56	bot	No encontré esa información en los documentos.	2025-11-17 22:03:47.452056
+109	56	user	dame informacion acerca de el archivo ventas.pdf	2025-11-17 22:04:18.194524
+110	56	bot	No encontré esa información en los documentos.	2025-11-17 22:04:18.194524
+111	56	user	que hay en ventas	2025-11-17 22:04:47.184893
+112	56	bot	En el contexto proporcionado, se mencionan datos relacionados con ventas, como los clientes principales (Innotech Solutions y MacroLogistics MX), los leads activos, indicadores de desempeño de ventas (meta mensual, venta actual del mes, tasa de conversión) y algunos detalles sobre facturas emitidas a clientes.	2025-11-17 22:04:47.184893
+113	56	user	que hay en finazas	2025-11-17 22:05:36.609745
+114	56	bot	No encontré esa información en los documentos.	2025-11-17 22:05:36.609745
+115	56	user	qué dice finanzas	2025-11-17 22:05:48.471451
+116	56	bot	El archivo de finanzas contiene datos sobre cuentas bancarias (BBVA y Santander), presupuestos (presupuesto anual, gasto operativo mensual promedio, ingresos trimestrales), y facturas de ejemplo con información detallada de montos, clientes y estatus de pago.	2025-11-17 22:05:48.471451
+117	56	user	hola	2025-11-17 22:06:06.707362
+118	56	bot	No encontré esa información en los documentos.	2025-11-17 22:06:06.707362
+119	56	user	hola	2025-11-17 22:11:38.781679
+120	56	bot	No encontré esa información en los documentos.	2025-11-17 22:11:38.781679
+128	56	bot	En ventas tengo información sobre los clientes principales, como Innotech Solutions y MacroLogistics MX, con detalles de sus contratos anuales, ejecutivos asignados y fechas de sus últimas compras. También hay datos de leads activos, con su estatus actual, así como indicadores de desempeño, incluyendo la meta mensual de ventas, la venta alcanzada hasta ahora y la tasa de conversión. ¿Quieres que te cuente más sobre algún punto en específico?	2025-11-17 22:15:22.997349
+129	56	user	y en finazas?	2025-11-17 22:15:30.763972
+130	56	bot	En finanzas tengo información sobre las cuentas bancarias de BBVA y Santander, el presupuesto anual que es de $18,450,000 MXN, el gasto operativo mensual promedio de $1,520,000 MXN, y los ingresos trimestrales que varían entre $4,820,000 y $5,320,000 MXN. También hay ejemplos de facturas, como una pagada a Innotech Solutions por $126,400 MXN y otra pendiente de pago con Sistema Industrial del Norte por $89,760 MXN. ¿Quieres que te detalle algo más?	2025-11-17 22:15:30.763972
+131	56	user	en Ti?	2025-11-17 22:15:37.425059
+132	56	bot	En el contexto que tengo, hay información sobre un empleado de TI: Jorge Luis Navarro, quien es Ingeniero de TI, con un salario mensual de $32,500 MXN y que ingresó el 28/08/2021. ¿Quieres saber algo más sobre recursos humanos o algún otro tema?	2025-11-17 22:15:37.425059
+133	56	user	y en TICS?	2025-11-17 22:16:32.830477
+134	56	bot	No tengo información específica sobre TICS en los documentos que tengo, pero si quieres puedo ayudarte con algo relacionado a TI, Recursos Humanos, Ventas o Finanzas. ¿Quieres?	2025-11-17 22:16:32.830477
+135	56	user	no tienes nada sobre tics?	2025-11-17 22:17:10.142388
+136	56	bot	No tengo información específica sobre TICS en los documentos que tengo, pero si quieres puedo ayudarte con lo que tengo sobre TI, Recursos Humanos, Ventas o Finanzas. ¿Te gustaría?	2025-11-17 22:17:10.142388
+137	56	user	dame infromacion sobre Recursos Humanos	2025-11-17 22:17:31.95521
+138	56	bot	Claro, te puedo contar sobre Recursos Humanos. Hay datos de dos empleados ejemplo: María Fernanda Castillo, Analista Financiera con un salario de $27,800 MXN mensuales y que ingresó el 12/03/2022; y Jorge Luis Navarro, Ingeniero de TI con un salario de $32,500 MXN mensuales, ingresado el 28/08/2021. También hay vacantes activas para Desarrollador Backend, Ejecutivo de ventas y Asistente administrativo, con sus respectivos sueldos. Además, los indicadores muestran una rotación anual del 7.4% y una capacitación promedio de 21 horas por empleado al año. ¿Quieres saber algo más específico?	2025-11-17 22:17:31.95521
+139	56	user	sabes que se festeja el 24 de diciembre ?	2025-11-17 22:18:06.866494
+140	56	bot	No tengo esa información en los documentos, pero puedo ayudarte con otra cosa si quieres. ¿Quieres saber algo más?	2025-11-17 22:18:06.866494
+141	57	user	sabes que se festeja el 24 de diciembre?	2025-11-17 22:18:26.659977
+142	57	bot	No tengo esa información en los documentos, pero si quieres, puedo ayudarte con otra cosa relacionada con recursos humanos, finanzas o TI. ¿Te gustaría?	2025-11-17 22:18:26.659977
+143	57	user	cuanto es 2+2	2025-11-17 22:19:37.001938
+144	57	bot	La respuesta a cuánto es 2+2 es 4. ¿Hay algo más en lo que pueda ayudarte?	2025-11-17 22:19:37.001938
+145	57	user	sabes como puedo armar un pastel ?	2025-11-17 22:20:11.009474
+146	57	bot	No tengo información sobre cómo armar un pastel en los documentos que me proporcionaste, pero si quieres puedo ayudarte con algo relacionado con Recursos Humanos, Finanzas o Ventas. ¿Hay algo de eso en lo que te pueda apoyar?	2025-11-17 22:20:11.009474
+147	57	user	que peudes hacer	2025-11-17 22:20:21.56819
+148	57	bot	¡Hola! Puedo ayudarte con información y datos relacionados con Recursos Humanos, Finanzas y Tecnología de la Información según el contexto que me diste. Por ejemplo, puedo darte detalles sobre empleados, vacantes, salarios, indicadores de RH, información financiera como presupuestos, cuentas, ingresos, gastos y facturas, así como datos sobre inventario de equipos, servicios internos y usuarios en TI.\n\nSi tienes alguna pregunta específica dentro de estas áreas, con gusto te ayudo. ¿En qué te gustaría que te apoye hoy?	2025-11-17 22:20:21.56819
+149	57	user	que vacantes tenemos disponibles?	2025-11-17 22:20:54.014372
+150	57	bot	Actualmente tenemos estas vacantes disponibles:  \n- Desarrollador Backend, con un sueldo de $35,000 MXN mensuales.  \n- Ejecutivo de ventas, con un sueldo base de $18,000 MXN más comisiones.  \n- Asistente administrativo, con un sueldo de $14,500 MXN mensuales.  \n\n¿Quieres que te dé más detalles sobre alguna vacante en particular?	2025-11-17 22:20:54.014372
+151	57	user	que tienes sobre tecologias de la infromacion	2025-11-17 22:29:20.692829
+152	57	bot	En el contexto que tengo, hay información sobre un empleado en el área de Tecnología de la Información: Jorge Luis Navarro, Ingeniero de TI, con un salario mensual de $32,500 MXN y fecha de ingreso 28/08/2021. \n\nNo hay más detalles específicos sobre tecnologías o proyectos de TI, pero si quieres puedo ayudarte con temas relacionados con recursos humanos, finanzas o ventas. ¿Quieres que te ayude con algo más?	2025-11-17 22:29:20.692829
+153	57	user	que hay de inventario de equipo de tics	2025-11-17 22:29:48.365465
+154	57	bot	No tengo información sobre inventario de equipo de TICs en los documentos que me proporcionaste, pero si quieres puedo ayudarte con otros temas de Recursos Humanos, Finanzas o Ventas. ¿Quieres que te apoye con algo más?	2025-11-17 22:29:48.365465
+155	57	user	cuales son nuestros indicadores de ventas	2025-11-17 22:30:36.253914
+156	57	bot	Claro, aquí tienes los indicadores de ventas que manejamos:  \n- Meta mensual: $1,600,000 MXN  \n- Venta actual del mes: $1,244,800 MXN, que es un 78% de la meta  \n- Tasa de conversión: 12.4%  \n\nSi quieres, puedo ayudarte a analizar estos datos o con cualquier otra cosa relacionada. ¿Te gustaría?	2025-11-17 22:30:36.253914
+157	57	user	que se festeja el 20 de noviembre en mexico	2025-11-17 22:32:31.183909
+158	57	bot	No tengo información sobre qué se festeja el 20 de noviembre en México en los documentos que me proporcionaste, pero si quieres puedo ayudarte con algo relacionado con Recursos Humanos, Finanzas o Ventas. ¿Te gustaría?	2025-11-17 22:32:31.183909
+159	57	user	dame informacion sobre ventas	2025-11-18 23:33:54.212191
+160	57	bot	¡Hola! No tengo información específica sobre ventas en los documentos que tengo, pero si me dices qué tipo de información necesitas o en qué contexto, con gusto te ayudo en lo que pueda. ¿Te gustaría saber sobre estrategias de ventas, estadísticas o algún otro aspecto?	2025-11-18 23:33:54.212191
+161	57	user	que tienes en ventas	2025-11-18 23:34:43.149771
+162	57	bot	¡Hola! No tengo información sobre ventas en este momento, pero si quieres puedo ayudarte con otra cosa o buscar juntos alguna información específica. ¿Te gustaría?	2025-11-18 23:34:43.149771
+163	57	user	que tienes en ventas	2025-11-18 23:37:38.09825
+164	57	bot	Claro, aquí tienes información sobre ventas:  \n\n**Clientes principales:**  \n- Innotech Solutions  \n  - Contrato anual: $2,300,000 MXN  \n  - Ejecutivo asignado: Ana Ramírez  \n  - Última compra: 03/11/2024  \n\n- MacroLogistics MX  \n  - Contrato anual: $1,180,000 MXN  \n  - Ejecutivo asignado: Luis Herrera  \n  - Última compra: 27/10/2024  \n\n**Leads activos:**  \n- Lead #1823 — Grupo Ortega Industrial — Estatus: Negociación  \n- Lead #1829 — Tecnoval Services — Estatus: Prospección  \n\n**Indicadores de ventas:**  \n- Meta mensual: $1,600,000 MXN  \n- Venta actual del mes: $1,244,800 MXN (78% de la meta)  \n- Tasa de conversión: 12.4%  \n\nSi quieres, puedo ayudarte a profundizar en alguno de estos puntos o darte más detalles. ¿Te gustaría?	2025-11-18 23:37:38.09825
+165	57	user	si	2025-11-18 23:37:52.177154
+166	57	bot	¡Hola! Veo que me escribiste "si", pero no estoy seguro a qué te refieres exactamente. ¿Podrías decirme qué necesitas o en qué te puedo ayudar? Estoy aquí para apoyarte con información de finanzas, ventas o tecnología de la información.	2025-11-18 23:37:52.177154
+167	57	user	dame detalles de los clientes principales en ventas	2025-11-18 23:38:15.246946
+168	57	bot	Claro, aquí tienes los detalles de los clientes principales en ventas:\n\n1. **Innotech Solutions**  \n- Contrato anual: $2,300,000 MXN  \n- Ejecutivo asignado: Ana Ramírez  \n- Última compra: 03/11/2024  \n\n2. **MacroLogistics MX**  \n- Contrato anual: $1,180,000 MXN  \n- Ejecutivo asignado: Luis Herrera  \n- Última compra: 27/10/2024  \n\nSi quieres, puedo darte más información sobre estos clientes o ayudarte con otra cosa. ¿Te gustaría?	2025-11-18 23:38:15.246946
+169	57	user	dame infromacion sobre los clientes	2025-11-18 23:38:54.251518
+170	57	bot	Claro, aquí tienes información sobre los clientes principales que tenemos:\n\n1. **Innotech Solutions**  \n- Contrato anual: $2,300,000 MXN  \n- Ejecutivo asignado: Ana Ramírez  \n- Última compra: 03/11/2024  \n- Factura reciente: $126,400 MXN pagada el 14/08/2024  \n\n2. **MacroLogistics MX**  \n- Contrato anual: $1,180,000 MXN  \n- Ejecutivo asignado: Luis Herrera  \n- Última compra: 27/10/2024  \n\nAdemás, tenemos leads activos como:  \n- Grupo Ortega Industrial (en negociación)  \n- Tecnoval Services (en prospección)  \n\nSi quieres que te cuente más o te ayude con otra cosa, dime. ¿Te gustaría?	2025-11-18 23:38:54.251518
+171	57	user	que tienes en ventas?	2025-11-19 00:52:41.88524
+172	57	bot	Error con el modelo.	2025-11-19 00:52:41.88524
+173	57	user	que tienes en ventas	2025-11-19 00:53:35.669742
+174	57	bot	Claro, aquí tienes algunos datos de los reportes del área de ventas:  \n\n- Registro ID 66083 con un monto asociado de $44,484 MXN, fecha del evento 27/08/2024, responsable: Nombre Ficticio 34.  \n- Registro ID 94218 con un monto asociado de $142,734 MXN, fecha del evento 15/09/2024, responsable: Nombre Ficticio 3.  \n- Registro ID 71308 con un monto asociado de $48,016 MXN, fecha del evento 17/04/2024, responsable: Nombre Ficticio 60.  \n\nSi quieres, puedo ayudarte a profundizar en alguno de estos datos o en otra cosa relacionada con ventas. ¿Quieres?	2025-11-19 00:53:35.669742
+175	57	user	que tienes en finanzas	2025-11-19 00:54:02.621868
+176	57	bot	No tengo información sobre finanzas en los documentos que me proporcionaste, pero si quieres puedo ayudarte con algo relacionado con ventas o recursos humanos. ¿Te gustaría?	2025-11-19 00:54:02.621868
+177	57	user	en recursos humanos?	2025-11-19 00:54:17.804621
+178	57	bot	No tengo información sobre recursos humanos en los documentos que me proporcionaste, pero si quieres puedo ayudarte con algo relacionado con ventas. ¿Quieres que te apoye con eso?	2025-11-19 00:54:17.804621
+179	58	user	que tienes en ventas ?	2025-11-19 00:59:51.286554
+180	58	bot	En el área de ventas tengo varios reportes ficticios generados para pruebas internas. Por ejemplo, hay registros con diferentes montos y fechas, como uno con un monto de $142,734 MXN del 15 de septiembre de 2024, otro con $44,484 MXN del 27 de agosto de 2024, y uno más con $48,016 MXN del 17 de abril de 2024. Todos estos documentos incluyen datos aleatorios que simulan situaciones reales del área de ventas. ¿Quieres que te cuente más detalles de alguno en específico?	2025-11-19 00:59:51.286554
+181	58	user	que tienes en finanzas	2025-11-19 01:00:15.517821
+182	58	bot	No tengo información sobre finanzas en los documentos que me diste, pero si quieres puedo ayudarte con algo relacionado con ventas o cualquier otro tema. ¿Te gustaría?	2025-11-19 01:00:15.517821
+183	58	user	que tienes en finanzas	2025-11-19 01:01:07.898847
+184	58	bot	En finanzas tengo algunos reportes ficticios generados para pruebas internas. Por ejemplo, hay un registro con un monto de $141,128 MXN del 1 de enero de 2024, otro con $192,775 MXN del 10 de mayo de 2024, y uno más por $73,010 MXN del 10 de junio de 2024. Cada documento incluye datos simulados y está asociado a un responsable ficticio. ¿Quieres que te comparta más detalles de alguno de estos?	2025-11-19 01:01:07.898847
+185	58	user	que tienes en ventas	2025-11-19 01:01:19.33368
+186	58	bot	En ventas tengo varios reportes con datos ficticios para pruebas internas. Por ejemplo, un registro con un monto de $142,734 MXN del 15 de septiembre de 2024, otro con $44,484 MXN del 27 de agosto de 2024, y uno más con $48,016 MXN del 17 de abril de 2024. Todos incluyen datos simulados que representan situaciones del área de ventas. ¿Quieres que te comparta detalles de alguno en particular?	2025-11-19 01:01:19.33368
+187	58	user	que tienes en tics	2025-11-19 01:01:42.68264
+188	58	bot	No tengo información sobre el área de TICS en los documentos disponibles, pero con gusto puedo ayudarte con algo más si quieres. ¿Te gustaría saber algo de finanzas o ventas?	2025-11-19 01:01:42.68264
+189	58	user	que tienes en rh	2025-11-19 01:01:57.456876
+190	58	bot	No tengo información sobre el área de recursos humanos (RH) en los documentos disponibles, pero si quieres puedo ayudarte con algo más, como finanzas o ventas. ¿Te gustaría?	2025-11-19 01:01:57.456876
+\.
+
+
+--
+-- TOC entry 4870 (class 0 OID 24635)
+-- Dependencies: 216
+-- Data for Name: usuarios; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.usuarios (id, username, password, area, nivel) FROM stdin;
+4	valentin	$2b$12$wlOwHuHkbhAWS7GwUTLIrehDOxpl4wy88QmJ5Ev/3TBYdkwqDaVh2	ventas	2
+2	gael	$2b$12$xr9lJFp2U5edJcwfX9cgJegoRune6wP8di5caBd/MaIeslRoRZtha	admin	3
+6	susana	$2b$12$lYu2CkRmqXFiExlXhD3EI.ufKqzVqd.un.JwK2ernW7wchvdqozW6	finanzas	1
+7	edmon	$2b$12$hyf1VsBtdgONJ8rjEVXUzeVIR3xV1tjpUfh7Hppo45HbkbzWlBO4W	ventas	2
+5	brenda	$2b$12$dgVRA.AjbDahMw8pyV7DD.iBubPMm3lsSktEEyPJbkbgWPztHNJFu	ventas	1
+8	johan	$2b$12$1esMRRW2bdjscPOGL1.pPukLbrPqeOYqlXAwztuPD3TOGnPsEfJlG	ventas	1
+9	mich	$2b$12$f4SRi4xqJHASMv9VU3T5/edWll61qhlsiSpvMgVYjonWHoLYmhLWi	ventas	3
+10	cesar	$2b$12$hs.MWIrUw2WmWWr38dPrmO4pbH.dL6fZ7s6tc3lxT6xvjEp9q/zEq	finanzas	3
+11	javi	$2b$12$S68cE82Z4eZGi0Oqrf5JQeqe4f6.gZi1tGEs4sUY.sm2l2yteAcda	tics	1
+\.
+
+
+--
+-- TOC entry 4886 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: historial_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.historial_id_seq', 60, true);
+
+
+--
+-- TOC entry 4887 (class 0 OID 0)
+-- Dependencies: 217
+-- Name: logs_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.logs_id_seq', 1, false);
+
+
+--
+-- TOC entry 4888 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: mensajes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.mensajes_id_seq', 190, true);
+
+
+--
+-- TOC entry 4889 (class 0 OID 0)
+-- Dependencies: 215
+-- Name: usuarios_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.usuarios_id_seq', 12, true);
+
+
+--
+-- TOC entry 4720 (class 2606 OID 41121)
+-- Name: historial historial_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.historial
+    ADD CONSTRAINT historial_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4718 (class 2606 OID 41027)
+-- Name: logs logs_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.logs
+    ADD CONSTRAINT logs_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4722 (class 2606 OID 41131)
+-- Name: mensajes mensajes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mensajes
+    ADD CONSTRAINT mensajes_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4714 (class 2606 OID 24642)
+-- Name: usuarios usuarios_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.usuarios
+    ADD CONSTRAINT usuarios_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4716 (class 2606 OID 24644)
+-- Name: usuarios usuarios_username_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.usuarios
+    ADD CONSTRAINT usuarios_username_key UNIQUE (username);
+
+
+--
+-- TOC entry 4724 (class 2606 OID 41137)
+-- Name: historial historial_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.historial
+    ADD CONSTRAINT historial_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.usuarios(id);
+
+
+--
+-- TOC entry 4723 (class 2606 OID 41028)
+-- Name: logs logs_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.logs
+    ADD CONSTRAINT logs_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.usuarios(id);
+
+
+--
+-- TOC entry 4725 (class 2606 OID 41132)
+-- Name: mensajes mensajes_id_historial_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mensajes
+    ADD CONSTRAINT mensajes_id_historial_fkey FOREIGN KEY (id_historial) REFERENCES public.historial(id) ON DELETE CASCADE;
+
+
+-- Completed on 2025-11-22 23:28:08
+
+--
+-- PostgreSQL database dump complete
+--
+
